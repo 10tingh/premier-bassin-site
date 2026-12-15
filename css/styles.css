@@ -126,17 +126,8 @@ ul, ol { margin: 0; padding: 0; }
 .story-photo img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 42% 38%; border-radius: var(--radius); }
 @media (min-width: 900px) { .story-photo { margin: 0 24px 24px 0; } .story-photo::before { transform: translate(24px, 24px); } }
 .prose { max-width: 60ch; }
-/* Our Story extras: brush stroke under the name (static), big "30+", season cards */
+/* Our Story: brush stroke under the name (static) */
 .story .u-line { animation: none; clip-path: none; bottom: -.3em; }
-.big-stat { display: flex; align-items: center; gap: 16px; margin: 22px 0 18px; }
-.big-stat .num { font-family: var(--font-display); font-weight: 700; font-size: clamp(4.5rem, 12vw, 7rem); line-height: .85; letter-spacing: -.04em; color: var(--olive-deep); }
-.big-stat .num span { color: #B8570A; }
-.big-stat .lbl { font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: var(--step--1); line-height: 1.5; color: var(--olive); }
-.lake-cards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 0 0 1.2em; }
-.lake-card { background: var(--sand); border-left: 4px solid var(--orange); border-radius: var(--radius); padding: 16px 18px; }
-.lake-card h3 { font-size: 1.1rem; margin-bottom: .2em; }
-.lake-card .when { font-weight: 700; color: #B8570A; margin-bottom: .3em; }
-.lake-card p:last-child { margin-bottom: 0; }
 @media (min-width: 900px) { .split { grid-template-columns: 1fr 1fr; gap: 72px; } }
 
 /* Pillars */
