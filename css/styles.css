@@ -96,9 +96,9 @@ ul, ol { margin: 0; padding: 0; }
 .hero > picture { position: absolute; inset: 0; z-index: -2; }
 .hero > picture img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 .scrim { position: absolute; inset: 0; z-index: -1; background: rgba(37, 40, 5, .55); }
-/* headline block centered a third of the way down, buttons two thirds down */
+/* headline, line and buttons as one block, centered 40% of the way down */
 .hero-copy { position: relative; padding: 0; }
-.hero-text { position: absolute; left: 0; right: 0; top: 33.3%; transform: translateY(-50%); }
+.hero-text { position: absolute; left: 0; right: 0; top: 40%; transform: translateY(-50%); }
 .hero h1 { font-size: clamp(2.1rem, 10.4vw, 4rem); line-height: 1.15; margin-bottom: .4em; letter-spacing: -.02em; }
 .hero h1 .line { display: block; white-space: nowrap; }
 .lede { font-size: clamp(1.15rem, 1.1rem + .5vw, 1.45rem); max-width: 34ch; margin-bottom: 0; }
@@ -106,7 +106,8 @@ ul, ol { margin: 0; padding: 0; }
 /* orange brush-stroke vectors (traced from Kevin's ink brush collection), wiped in from the left once at load */
 .u-line { position: absolute; left: -.08em; width: calc(100% + .16em); height: auto; bottom: -.1em; z-index: -1; max-width: none; clip-path: inset(0 100% 0 0); animation: wipe .6s .35s var(--ease) forwards; }
 @keyframes wipe { to { clip-path: inset(0 0 0 0); } }
-.hero .actions { position: absolute; left: 0; top: 66.6%; transform: translateY(-50%); margin: 0; }
+.hero .actions { margin-top: clamp(28px, 4vh, 44px); }
+.loc { color: var(--gold-soft); font-weight: 700; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
 .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; z-index: -2; }
