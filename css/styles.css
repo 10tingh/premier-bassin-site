@@ -120,9 +120,13 @@ ul, ol { margin: 0; padding: 0; }
 
 /* Story */
 .split { display: grid; gap: 40px; align-items: center; }
-.story-logo img { width: 100%; border-radius: var(--radius); }
+/* Kevin's photo with an offset color block behind it */
+.story-photo { position: relative; margin: 0 14px 14px 0; isolation: isolate; }
+.story-photo::before { content: ""; position: absolute; inset: 0; transform: translate(14px, 14px); background: var(--gold); border-radius: var(--radius); z-index: -1; }
+.story-photo img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 42% 38%; border-radius: var(--radius); }
+@media (min-width: 900px) { .story-photo { margin: 0 24px 24px 0; } .story-photo::before { transform: translate(24px, 24px); } }
 .prose { max-width: 60ch; }
-@media (min-width: 900px) { .split { grid-template-columns: 1fr 1fr; gap: 72px; } .story-logo { order: 0; } }
+@media (min-width: 900px) { .split { grid-template-columns: 1fr 1fr; gap: 72px; } }
 
 /* Pillars */
 .pillars { background: var(--olive-deep); color: var(--cream); padding-block: clamp(48px, 6vw, 88px); }
