@@ -133,7 +133,7 @@ ul, ol { margin: 0; padding: 0; }
 /* Pillars */
 .pillars { background: var(--olive-deep); color: var(--cream); padding-block: clamp(48px, 6vw, 88px); }
 .pillars h2 { color: var(--cream); text-align: center; margin: 0 auto clamp(28px, 4vw, 48px); }
-/* one pillar open at a time (native <details name="pillar">, no JS) */
+/* phones: one pillar open at a time (native <details name>, set in main.js); desktop: four tiles across, all open */
 .pillar-list { list-style: none; max-width: 760px; margin: 0 auto; display: grid; gap: 14px; }
 .pillar-list details { background: rgba(244, 213, 122, .07); border: 1px solid rgba(244, 213, 122, .22); border-radius: 14px; transition: background .2s; }
 .pillar-list details[open] { background: rgba(244, 213, 122, .13); border-color: rgba(244, 213, 122, .5); }
@@ -249,3 +249,13 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--er
   .scrim { background: linear-gradient(90deg, var(--olive-deep) 0 60%, rgba(37, 40, 5, .1) 60%); }
   .hero h1 { font-size: clamp(2.3rem, 5.6vw, 5.4rem); }
   }
+@media (min-width: 900px) {
+  .pillar-list { max-width: none; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .pillar-list details, .pillar-list details[open] { background: rgba(244, 213, 122, .09); border-color: rgba(244, 213, 122, .3); }
+  .pillar-list summary { flex-direction: column; align-items: flex-start; gap: 16px; padding: 26px 24px 10px; cursor: default; pointer-events: none; }
+  .pillar-list summary::after, .pillar-list details[open] summary::after { content: none; }
+  .pillar-list li, .pillar-list details { height: 100%; }
+  .pillar-list .pi { width: 64px; height: 64px; padding: 11px; }
+  .pillar-list h3 { font-size: var(--step-1); }
+  .pillar-list details p { padding: 0 24px 28px; max-width: none; }
+}

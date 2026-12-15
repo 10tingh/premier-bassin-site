@@ -86,5 +86,17 @@
       .then(function () { btn.disabled = false; btn.textContent = 'Send my request'; });
   });
 
+  // Pillars: all four always open on desktop; one-at-a-time accordion on phones (the markup ships all open, so no-JS shows everything)
+  var pillars = [].slice.call(document.querySelectorAll('.pillar-list details')), wide = window.matchMedia('(min-width: 900px)');
+  function layoutPillars() {
+    pillars.forEach(function (d, i) {
+      var sum = d.firstElementChild;
+      if (wide.matches) { d.removeAttribute('name'); d.open = true; sum.tabIndex = -1; }
+      else { d.setAttribute('name', 'pillar'); d.open = i === 0; sum.removeAttribute('tabindex'); }
+    });
+  }
+  pillars.forEach(function (d) { d.firstElementChild.addEventListener('click', function (e) { if (wide.matches) e.preventDefault(); }); });
+  if (pillars.length) { layoutPillars(); (wide.addEventListener ? wide.addEventListener('change', layoutPillars) : wide.addListener(layoutPillars)); }
+
   var y = $('#year'); if (y) y.textContent = new Date().getFullYear();
 })();
