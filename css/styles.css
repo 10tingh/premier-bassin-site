@@ -92,15 +92,17 @@ ul, ol { margin: 0; padding: 0; }
 }
 
 /* Hero */
-.hero { position: relative; min-height: calc(100vh - var(--nav-h)); min-height: calc(100svh - var(--nav-h)); display: grid; align-items: stretch; color: var(--cream); background: var(--olive-deep); isolation: isolate; }
+.hero { position: relative; min-height: max(640px, calc(100vh - var(--nav-h))); min-height: max(640px, calc(100svh - var(--nav-h))); display: grid; align-items: stretch; color: var(--cream); background: var(--olive-deep); isolation: isolate; }
 .hero > picture { position: absolute; inset: 0; z-index: -2; }
 .hero > picture img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 .scrim { position: absolute; inset: 0; z-index: -1; background: rgba(37, 40, 5, .55); }
-.hero-copy { display: flex; flex-direction: column; padding-block: clamp(40px, 9vh, 90px) clamp(56px, 9vh, 80px); }
+/* headline block centered a third of the way down, buttons two thirds down */
+.hero-copy { position: relative; padding: 0; }
+.hero-text { position: absolute; left: 0; right: 0; top: 33.3%; transform: translateY(-50%); }
 .hero h1 { font-size: clamp(2.1rem, 9vw, 4rem); line-height: 1.05; margin-bottom: .5em; }
 .hero h1 .line { display: block; white-space: nowrap; }
 .lede { font-size: var(--step-1); max-width: 40ch; margin-bottom: 1.6em; }
-.hero .actions { margin-top: auto; }
+.hero .actions { position: absolute; left: 0; top: 66.6%; transform: translateY(-50%); margin: 0; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
 .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; z-index: -2; }
@@ -221,7 +223,6 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--er
 @media (min-width: 900px) {
   .hero > picture { left: 50%; }
   .scrim { background: linear-gradient(90deg, var(--olive-deep) 0 50%, rgba(37, 40, 5, .1) 50%); }
-  .hero-copy { padding-block: clamp(56px, 12vh, 120px) clamp(56px, 9vh, 80px); }
   .hero-copy > * { max-width: min(46%, 560px); }
   .hero h1 { font-size: clamp(2.3rem, 4.3vw, 4rem); max-width: none; }
   }
