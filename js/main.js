@@ -17,6 +17,14 @@
     if (a.dataset.lake) $('#f-lake').value = a.dataset.lake;
   });
 
+  /* Hero video: off for reduced motion, pause button otherwise */
+  var vid = $('.hero-video'), pb = $('.hero-pause');
+  if (vid && pb) {
+    var setPlay = function (on) { if (on) vid.play(); else vid.pause(); pb.textContent = on ? 'Pause video' : 'Play video'; };
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPlay(false);
+    pb.addEventListener('click', function () { setPlay(vid.paused); });
+  }
+
   /* Lightbox: <dialog> gives focus trapping, Escape and focus return to the thumbnail */
   var dlg = $('.lightbox'), lbImg = $('img', dlg), lbCap = $('figcaption', dlg);
   var thumbs = Array.prototype.slice.call(document.querySelectorAll('.thumb')), cur = 0;
