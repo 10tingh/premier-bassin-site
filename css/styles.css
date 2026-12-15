@@ -102,9 +102,10 @@ ul, ol { margin: 0; padding: 0; }
 .hero h1 { font-size: clamp(2.1rem, 10.4vw, 4rem); line-height: 1.15; margin-bottom: .4em; letter-spacing: -.02em; }
 .hero h1 .line { display: block; white-space: nowrap; }
 .lede { font-size: clamp(1.15rem, 1.1rem + .5vw, 1.45rem); max-width: 34ch; margin-bottom: 0; }
-/* hand-drawn orange stroke under the two key words, drawn on once at load */
-.u { padding-bottom: .18em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9 C 30 3, 60 12, 100 7 S 170 4, 197 8' fill='none' stroke='%23E8821E' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M20 12 C 70 9, 120 13, 170 10' fill='none' stroke='%23E8821E' stroke-width='2.5' stroke-linecap='round' opacity='.8'/%3E%3C/svg%3E") no-repeat 0 100% / 100% .3em; animation: draw .7s .35s var(--ease) both; }
-@keyframes draw { from { background-size: 0 .3em; } to { background-size: 100% .3em; } }
+/* vector swoosh under the two key words, wiped in from the left once at load */
+.u { position: relative; display: inline-block; }
+.u-line { position: absolute; left: -.02em; right: -.02em; bottom: -.2em; width: calc(100% + .04em); height: .3em; fill: var(--orange); clip-path: inset(0 100% 0 0); animation: wipe .6s .35s var(--ease) forwards; }
+@keyframes wipe { to { clip-path: inset(0 0 0 0); } }
 .hero .actions { position: absolute; left: 0; top: 66.6%; transform: translateY(-50%); margin: 0; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
