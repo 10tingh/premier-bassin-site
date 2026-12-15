@@ -145,7 +145,7 @@ ul, ol { margin: 0; padding: 0; }
 .pillar-list h3 { color: var(--gold-soft); margin: 0; font-size: var(--step-1); }
 .pillar-list .n { color: var(--gold); }
 .pillar-list details p { margin: 0; padding: 0 4px 22px calc(44px + 22px); max-width: 52ch; }
-@media (min-width: 900px) { .pillars-layout { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: start; } .pillars h2 { margin: 0; position: sticky; top: calc(var(--nav-h) + 24px); } }
+@media (min-width: 900px) { .pillar-list { max-width: 820px; } }
 
 /* Cards */
 .cards3, .cards2 { display: grid; gap: 20px; }
