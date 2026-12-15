@@ -21,7 +21,9 @@
   var vid = $('.hero-video'), pb = $('.hero-pause');
   if (vid && pb) {
     var setPlay = function (on) { if (on) vid.play(); else vid.pause(); pb.textContent = on ? 'Pause video' : 'Play video'; };
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPlay(false);
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
+    if (still) setPlay(false);
+    else window.addEventListener('load', function () { setTimeout(function () { vid.play().catch(function () { setPlay(false); }); }, 1500); });
     pb.addEventListener('click', function () { setPlay(vid.paused); });
   }
 
