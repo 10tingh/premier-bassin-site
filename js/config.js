@@ -18,11 +18,5 @@ window.SITE_CONFIG = {
     facebook: '',
     instagram: '',
     youtube: ''
-  },
-
-  /* TODO: Tyler to confirm these two listings are Kevin's. */
-  fishingBooker: {
-    lakeGeneva: 'https://fishingbooker.com/charters/view/48053',
-    headwaters: 'https://fishingbooker.com/charters/view/41064'
   }
 };
