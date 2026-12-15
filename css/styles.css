@@ -252,10 +252,11 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--er
 @media (min-width: 900px) {
   .pillar-list { max-width: none; grid-template-columns: repeat(4, 1fr); gap: 20px; }
   .pillar-list details, .pillar-list details[open] { background: rgba(244, 213, 122, .09); border-color: rgba(244, 213, 122, .3); }
-  .pillar-list summary { flex-direction: column; align-items: flex-start; gap: 16px; padding: 26px 24px 10px; cursor: default; pointer-events: none; }
+  .pillar-list summary { gap: 12px; padding: 24px 20px 14px; cursor: default; pointer-events: none; }
   .pillar-list summary::after, .pillar-list details[open] summary::after { content: none; }
   .pillar-list li, .pillar-list details { height: 100%; }
-  .pillar-list .pi { width: 64px; height: 64px; padding: 11px; }
-  .pillar-list h3 { font-size: var(--step-1); }
-  .pillar-list details p { padding: 0 24px 28px; max-width: none; }
+  .pillar-list .pi { width: 48px; height: 48px; padding: 8px; }
+  .pillar-list h3 { font-size: 1.2rem; white-space: nowrap; }
+  .pillar-list details p { padding: 0 20px 26px; max-width: none; }
 }
+@media (min-width: 900px) and (max-width: 1099px) { .pillar-list { grid-template-columns: repeat(2, 1fr); } }
