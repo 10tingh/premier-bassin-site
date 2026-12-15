@@ -101,7 +101,11 @@ ul, ol { margin: 0; padding: 0; }
 .hero-text { position: absolute; left: 0; right: 0; top: 40%; transform: translateY(-50%); }
 .hero h1 { font-size: clamp(2.1rem, 10.4vw, 4rem); line-height: 1.15; margin-bottom: .4em; letter-spacing: -.02em; }
 .hero h1 .line { display: block; white-space: nowrap; }
-.lede { font-size: clamp(1.15rem, 1.1rem + .5vw, 1.45rem); max-width: 34ch; margin-bottom: 0; }
+.lede { font-size: clamp(1.15rem, 1.1rem + .5vw, 1.45rem); margin-bottom: 0; }
+/* first row always holds "Lake Geneva, WI": the row is unbreakable, and the type scales down on phones to fit it */
+.lede .l1 { display: block; white-space: nowrap; }
+@media (max-width: 899px) { .lede { font-size: clamp(14px, 3.8vw, 1.3rem); } }
+@media (max-width: 339px) { .lede .l1 { white-space: normal; } } /* tiny phones: allow the row to wrap rather than overflow; the location itself never splits */
 .u { position: relative; z-index: 0; display: inline-block; }
 /* orange brush-stroke vectors (traced from Kevin's ink brush collection), wiped in from the left once at load */
 .u-line { position: absolute; left: -.08em; width: calc(100% + .16em); height: auto; bottom: -.1em; z-index: -1; max-width: none; clip-path: inset(0 100% 0 0); animation: wipe .6s .35s var(--ease) forwards; }
