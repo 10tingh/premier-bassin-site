@@ -59,7 +59,7 @@ ul, ol { margin: 0; padding: 0; }
 .wrap { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; }
 /* Phosphor duotone icons are inlined by build.js; they take the text color (the soft layer is 20% of it) */
 .ic { width: 1em; height: 1em; flex: none; fill: currentColor; }
-.narrow, #book form, #book .intro { max-width: 760px; }
+.narrow { max-width: 760px; }
 .section { padding-block: var(--section-y); }
 .tint { background: var(--sand); }
 .eyebrow { font-size: var(--step--1); letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: var(--olive); margin-bottom: .75em; }
@@ -141,7 +141,7 @@ ul, ol { margin: 0; padding: 0; }
 /* photo tiles: each pillar sits on one of Kevin's photos under an olive fade. All four tiles share three grid rows (photo, heading, text) via subgrid, so heights and headings line up */
 .pillars { position: relative; overflow: hidden; }
 .pillars .wrap { position: relative; z-index: 1; }
-.pillars .u-line, #exp-title .u-line, #dest-title .u-line, #gal-title .u-line, .rev .u-line, #faq-title .u-line { animation: none; clip-path: none; }
+.pillars .u-line, #exp-title .u-line, #dest-title .u-line, #gal-title .u-line, .rev .u-line, #faq-title .u-line, #book-title .u-line { animation: none; clip-path: none; }
 .pillars .topo-band { display: block; position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; opacity: .09; pointer-events: none; }
 .pillar-list { list-style: none; margin: 0 0 -20px; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, minmax(300px, 1fr) auto auto); column-gap: 20px; }
 .pillar-list li { position: relative; display: grid; grid-row: span 3; grid-template-rows: subgrid; padding: 0 22px 24px; margin-bottom: 20px; border-radius: 14px; overflow: hidden; isolation: isolate; border: 1px solid rgba(244, 213, 122, .3); background: var(--olive-deep); }
@@ -334,7 +334,16 @@ ul, ol { margin: 0; padding: 0; }
 /* Form */
 .book { background: var(--sand); }
 .field { margin-bottom: 20px; }
-.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.row2 { display: grid; gap: 0 16px; }
+@media (min-width: 640px) { .row2 { grid-template-columns: 1fr 1fr; } }
+.book-split { display: grid; gap: 40px; }
+@media (min-width: 960px) { .book-split { grid-template-columns: .85fr 1.15fr; gap: 72px; align-items: start; } }
+.steps { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 14px; }
+.steps li { display: flex; gap: 14px; align-items: flex-start; }
+.steps b { width: 34px; height: 34px; border-radius: 50%; background: var(--olive-deep); color: var(--gold); display: grid; place-items: center; flex: none; font-size: .9rem; }
+.book-photo { margin-top: 40px; }
+.book-photo img { aspect-ratio: 4 / 3; object-position: 50% 30%; }
+#booking-form { background: var(--cream); border-radius: 16px; padding: clamp(22px, 4vw, 44px); box-shadow: 0 30px 60px -40px rgba(37, 40, 5, .5); }
 label { display: block; font-weight: 700; margin-bottom: 6px; font-size: var(--step--1); }
 input[type="text"], input[type="email"], input[type="tel"], select, textarea { width: 100%; font: inherit; color: var(--text); background: #fff; border: 1.5px solid var(--olive); border-radius: 8px; padding: 12px 14px; min-height: 48px; }
 input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--err); border-width: 2px; }

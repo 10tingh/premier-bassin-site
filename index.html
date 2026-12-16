@@ -25,7 +25,7 @@
   <link rel="preload" href="assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/hw-3259-480.avif 480w, assets/img/hw-3259-960.avif 960w, assets/img/hw-3259-1600.avif 1600w" imagesizes="100vw" fetchpriority="high">
-  <link rel="stylesheet" href="css/styles.css?v=1797450612">
+  <link rel="stylesheet" href="css/styles.css?v=1797451095">
 
   <script type="application/ld+json">
 {
@@ -577,10 +577,19 @@
     </section>
 
     <section class="section book" id="book" aria-labelledby="book-title">
-      <div class="wrap">
-        <p class="eyebrow">Book Your Adventure</p>
-        <h2 id="book-title">Book a guided fishing trip on Lake Geneva or Headwaters Lake</h2>
-        <p class="intro">Send a request and Kevin will get back to you to plan the day. Fields marked * are required.</p>
+      <div class="wrap book-split">
+        <div class="book-copy">
+          <p class="eyebrow">Book Your Adventure</p>
+          <h2 id="book-title">Let's go <span class="u">fishing<img class="u-line" src="assets/brush/stroke-5.svg" width="1100" height="106" alt=""></span></h2>
+          <ul class="steps">
+            <li><b aria-hidden="true">1</b><span>Send your request. No payment is taken now.</span></li>
+            <li><b aria-hidden="true">2</b><span>Kevin replies by text to confirm the details.</span></li>
+            <li><b aria-hidden="true">3</b><span>A $100 deposit holds your date once it's approved.</span></li>
+          </ul>
+          <div class="story-photo book-photo">
+            <picture><source type="image/avif" srcset="assets/img/lg-5142-480.avif 480w, assets/img/lg-5142-960.avif 960w, assets/img/lg-5142-1600.avif 1600w" sizes="(min-width: 960px) 480px, 90vw"><source type="image/webp" srcset="assets/img/lg-5142-480.webp 480w, assets/img/lg-5142-960.webp 960w, assets/img/lg-5142-1600.webp 1600w" sizes="(min-width: 960px) 480px, 90vw"><img src="assets/img/lg-5142-960.jpg" srcset="assets/img/lg-5142-480.jpg 480w, assets/img/lg-5142-960.jpg 960w, assets/img/lg-5142-1600.jpg 1600w" sizes="(min-width: 960px) 480px, 90vw" width="1600" height="2133" alt="A couple smiling with a smallmouth bass on Lake Geneva" loading="lazy" decoding="async"></picture>
+          </div>
+        </div>
 
         <form id="booking-form" novalidate>
           <p class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
@@ -590,75 +599,60 @@
             <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
             <p class="err" id="e-name" hidden></p>
           </div>
-          <div class="field">
-            <label for="f-email">Email *</label>
-            <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email">
-            <p class="err" id="e-email" hidden></p>
-          </div>
-          <div class="field">
-            <label for="f-phone">Phone *</label>
-            <input id="f-phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="h-phone e-phone">
-            <p class="hint" id="h-phone">Kevin confirms your trip by text.</p>
-            <p class="err" id="e-phone" hidden></p>
-          </div>
-          <div class="field">
-            <label for="f-lake">Lake *</label>
-            <select id="f-lake" name="lake" required aria-describedby="e-lake">
-              <option value="">Choose a lake</option>
-              <option>Lake Geneva, WI</option>
-              <option>Headwaters Lake, FL</option>
-            </select>
-            <p class="err" id="e-lake" hidden></p>
-          </div>
-          <div class="field">
-            <label for="f-date">Preferred date(s)</label>
-            <input id="f-date" name="dates" type="text" placeholder="For example: June 14, or any weekend in July">
-            <label class="check"><input type="checkbox" name="flexible" value="Yes"> My dates are flexible</label>
-          </div>
-          <div class="field">
-            <label for="f-trip">Trip length</label>
-            <select id="f-trip" name="trip">
-              <option>Not sure yet</option>
-              <option>4 hours</option>
-              <option>6 hours</option>
-              <option>8 hours</option>
-            </select>
+          <div class="row2">
+            <div class="field">
+              <label for="f-email">Email *</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email">
+              <p class="err" id="e-email" hidden></p>
+            </div>
+            <div class="field">
+              <label for="f-phone">Phone *</label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="e-phone">
+              <p class="err" id="e-phone" hidden></p>
+            </div>
           </div>
           <div class="row2">
             <div class="field">
-              <label for="f-guests">Number of guests</label>
-              <select id="f-guests" name="guests" aria-describedby="h-guests">
-                <option>1</option>
-                <option selected>2</option>
-                <option>3</option>
+              <label for="f-lake">Lake *</label>
+              <select id="f-lake" name="lake" required aria-describedby="e-lake">
+                <option value="">Choose a lake</option>
+                <option>Lake Geneva, WI</option>
+                <option>Headwaters Lake, FL</option>
               </select>
+              <p class="err" id="e-lake" hidden></p>
             </div>
             <div class="field">
-              <label for="f-kids">How many are kids?</label>
-              <select id="f-kids" name="kids">
-                <option>0</option>
-                <option>1</option>
-                <option>2</option>
-                <option>3</option>
+              <label for="f-trip">Trip length</label>
+              <select id="f-trip" name="trip">
+                <option>Not sure yet</option>
+                <option>4 hours</option>
+                <option>6 hours</option>
+                <option>8 hours</option>
               </select>
             </div>
           </div>
-          <p class="hint" id="h-guests">Trips include up to 2 guests. A third guest is +$100. For more than 3, use the message box below to ask about a second boat.</p>
-          <div class="field">
-            <label for="f-exp">Experience level</label>
-            <select id="f-exp" name="experience">
-              <option>First time</option>
-              <option>Some experience</option>
-              <option>Experienced</option>
-            </select>
+          <div class="row2">
+            <div class="field">
+              <label for="f-date">Preferred date(s)</label>
+              <input id="f-date" name="dates" type="text" placeholder="e.g. June 14">
+              <label class="check"><input type="checkbox" name="flexible" value="Yes"> My dates are flexible</label>
+            </div>
+            <div class="field">
+              <label for="f-guests">Number of guests</label>
+              <select id="f-guests" name="guests">
+                <option>1</option>
+                <option selected>2</option>
+                <option value="3">3 (Additional $100 to base prices)</option>
+              </select>
+            </div>
           </div>
           <div class="field">
             <label for="f-msg">Anything else?</label>
-            <textarea id="f-msg" name="message" rows="4"></textarea>
+            <textarea id="f-msg" name="message" rows="4" aria-describedby="h-msg"></textarea>
+            <p class="fine" id="h-msg">More than 3 guests? Tell Kevin here and ask about a second boat.</p>
           </div>
 
           <button class="btn btn-block" type="submit">Send my request</button>
-          <p class="fine">No payment is taken now. Kevin will reply to confirm the details, and a $100 deposit holds your date once it's approved.</p>
           <div id="form-status" tabindex="-1"></div>
         </form>
       </div>
