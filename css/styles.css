@@ -59,7 +59,7 @@ ul, ol { margin: 0; padding: 0; }
 .wrap { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; }
 /* Phosphor duotone icons are inlined by build.js; they take the text color (the soft layer is 20% of it) */
 .ic { width: 1em; height: 1em; flex: none; fill: currentColor; }
-.narrow { max-width: 760px; }
+.narrow, #faq .faq, #book form, #book .intro { max-width: 760px; }
 .section { padding-block: var(--section-y); }
 .tint { background: var(--sand); }
 .eyebrow { font-size: var(--step--1); letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: var(--olive); margin-bottom: .75em; }
