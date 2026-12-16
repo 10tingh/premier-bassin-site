@@ -18,8 +18,9 @@
   });
 
   /* Hero topo lines: contours of a slowly shifting field (marching squares), redrawn ~24fps, desktop only */
-  var cv = $('.topo'), mq = window.matchMedia('(min-width: 900px)'), calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (cv && cv.getContext) (function () {
+  var mq = window.matchMedia('(min-width: 900px)'), calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  [].forEach.call(document.querySelectorAll('.topo'), function (cv) { if (!cv.getContext) return;
+    var always = cv.classList.contains('topo-band'); // the pillars band shows it at every width; the hero only on desktop
     var ctx = cv.getContext('2d'), CELL = 8, LEVELS = 13, raf = 0, last = 0, onscreen = true, X, Y, A, B, V;
     // [wave x, wave y, phase, drift speed]: each wave drifts at its own pace, so the shapes flex and reshape
     var W = [[1,0,.9,.021],[0,1,1.7,-.017],[1,1,.4,.026],[2,1,2.2,-.031],[1,2,1.1,.024],[2,2,.3,-.019],[3,1,.5,.035],[1,3,.2,-.028]]
@@ -72,12 +73,12 @@
       }
     }
     function frame(now) { raf = requestAnimationFrame(frame); if (now - last < 41 || !onscreen) return; last = now; draw(now / 1000); }
-    function start() { cancelAnimationFrame(raf); if (!mq.matches) return; size(); draw(0); if (!calm.matches) raf = requestAnimationFrame(frame); }
+    function start() { cancelAnimationFrame(raf); if (!always && !mq.matches) return; size(); draw(0); if (!calm.matches) raf = requestAnimationFrame(frame); }
     mq.addEventListener('change', start);
-    window.addEventListener('resize', function () { if (mq.matches) { size(); draw(last / 1000); } });
+    window.addEventListener('resize', function () { if (always || mq.matches) { size(); draw(last / 1000); } });
     if (window.IntersectionObserver) new IntersectionObserver(function (e) { onscreen = e[0].isIntersecting; }).observe(cv);
     start();
-  })();
+  });
 
   /* Hero video: off for reduced motion, pause button otherwise */
   var vid = $('.hero-video'), pb = $('.hero-pause');
@@ -150,18 +151,6 @@
       .catch(function () { say('bad', 'Sorry, that did not send. Please try again, or email Kevin at ' + mailLink + '.'); })
       .then(function () { btn.disabled = false; btn.textContent = 'Send my request'; });
   });
-
-  // Pillars: all four always open on desktop; one-at-a-time accordion on phones (the markup ships all open, so no-JS shows everything)
-  var pillars = [].slice.call(document.querySelectorAll('.pillar-list details')), wide = window.matchMedia('(min-width: 900px)');
-  function layoutPillars() {
-    pillars.forEach(function (d, i) {
-      var sum = d.firstElementChild;
-      if (wide.matches) { d.removeAttribute('name'); d.open = true; sum.tabIndex = -1; }
-      else { d.setAttribute('name', 'pillar'); d.open = i === 0; sum.removeAttribute('tabindex'); }
-    });
-  }
-  pillars.forEach(function (d) { d.firstElementChild.addEventListener('click', function (e) { if (wide.matches) e.preventDefault(); }); });
-  if (pillars.length) { layoutPillars(); (wide.addEventListener ? wide.addEventListener('change', layoutPillars) : wide.addListener(layoutPillars)); }
 
   var y = $('#year'); if (y) y.textContent = new Date().getFullYear();
 })();
