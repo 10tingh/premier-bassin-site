@@ -259,6 +259,8 @@ ul, ol { margin: 0; padding: 0; }
 .gallery { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
 .gallery li { display: contents; }
 .gallery li[hidden] { display: none; }
+.gal-more { text-align: center; margin-top: 28px; }
+.gal-more [hidden] { display: none; }
 .thumb { padding: 0; border: 0; background: var(--olive-deep); cursor: zoom-in; border-radius: 8px; overflow: hidden; aspect-ratio: 3 / 4; }
 .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: transform .5s var(--ease); }
 .thumb:hover img { transform: scale(1.04); }

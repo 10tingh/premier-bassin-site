@@ -102,18 +102,29 @@
     lbImg.src = t.dataset.full; lbImg.alt = t.dataset.alt; lbCap.textContent = t.dataset.caption;
   }
   allThumbs.forEach(function (t) { t.addEventListener('click', function () { show(thumbs.indexOf(t)); dlg.showModal(); }); });
-  /* Gallery filter: All / Lake Geneva / Headwaters Lake; the lightbox only steps through what is showing */
-  var gTabs = $('#gal-tabs');
+  /* Gallery filter (All / Lake Geneva / Headwaters Lake) and Show more (6 at a time); the lightbox steps through what is showing */
+  var gTabs = $('#gal-tabs'), gMore = $('#gal-more'), lake = 'all', open = false, PER = 6;
+  function applyGallery() {
+    var n = 0;
+    thumbs = allThumbs.filter(function (t) {
+      var li = t.parentNode, hit = lake === 'all' || li.dataset.lake === lake, show = hit && (open || n < PER);
+      if (hit) n++;
+      li.hidden = !show;
+      return show;
+    });
+    gMore.hidden = open || n <= PER;
+  }
   if (gTabs) {
     gTabs.hidden = false;
     var gBtns = Array.prototype.slice.call(gTabs.querySelectorAll('button'));
     gBtns.forEach(function (b) {
       b.addEventListener('click', function () {
         gBtns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-        allThumbs.forEach(function (t) { t.parentNode.hidden = b.dataset.lake !== 'all' && t.parentNode.dataset.lake !== b.dataset.lake; });
-        thumbs = allThumbs.filter(function (t) { return !t.parentNode.hidden; });
+        lake = b.dataset.lake; open = false; applyGallery();
       });
     });
+    gMore.addEventListener('click', function () { open = true; applyGallery(); thumbs[PER].focus(); });
+    applyGallery();
   }
   $('.lb-prev', dlg).addEventListener('click', function () { show(cur - 1); });
   $('.lb-next', dlg).addEventListener('click', function () { show(cur + 1); });
@@ -168,7 +179,7 @@
   // Destinations: on desktop the two lakes share one stage and a draggable handle sweeps between them; phones keep the stacked cards
   var stage = $('#stage');
   if (stage) (function () {
-    var knob = $('.knob', stage), hint = $('.hint', stage), tabs = [].slice.call(document.querySelectorAll('.dest-tabs button')), box = $('.dest-tabs'),
+    var knob = $('.knob', stage), hint = $('.hint', stage), tabs = [].slice.call(document.querySelectorAll('#destinations .dest-tabs button')), box = $('#destinations .dest-tabs'),
       wide = window.matchMedia('(min-width: 900px)'), x = 50, anim = 0, drag = false, LO = 2, HI = 98;
     function set(v) {
       x = Math.max(LO, Math.min(HI, v)); stage.style.setProperty('--x', x + '%'); knob.setAttribute('aria-valuenow', Math.round(x));
