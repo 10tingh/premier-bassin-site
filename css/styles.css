@@ -57,6 +57,8 @@ ul, ol { margin: 0; padding: 0; }
 .skip:focus { top: 12px; }
 
 .wrap { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; }
+/* Phosphor duotone icons are inlined by build.js; they take the text color (the soft layer is 20% of it) */
+.ic { width: 1em; height: 1em; flex: none; fill: currentColor; }
 .narrow { max-width: 760px; }
 .section { padding-block: var(--section-y); }
 .tint { background: var(--sand); }
@@ -140,8 +142,10 @@ ul, ol { margin: 0; padding: 0; }
 .pillar-list details[open] { background: rgba(244, 213, 122, .13); border-color: rgba(244, 213, 122, .5); }
 .pillar-list summary { display: flex; align-items: center; gap: 18px; padding: 16px 20px; cursor: pointer; list-style: none; border-radius: 14px; }
 .pillar-list summary::-webkit-details-marker { display: none; }
-.pillar-list summary::after { content: "+"; margin-left: auto; font-size: 1.8rem; line-height: 1; color: var(--gold); }
-.pillar-list details[open] summary::after { content: "\2212"; }
+.pillar-list .tg { margin-left: auto; color: var(--gold); display: flex; }
+.pillar-list .tg .ic { width: 32px; height: 32px; }
+.pillar-list .tg-minus, .pillar-list details[open] .tg-plus { display: none; }
+.pillar-list details[open] .tg-minus { display: block; }
 .pillar-list summary:focus-visible { outline: 3px solid var(--gold-soft); outline-offset: 2px; }
 .pillar-list .pi { width: 56px; height: 56px; flex: none; padding: 9px; border-radius: 50%; box-sizing: border-box; background: var(--gold); color: var(--olive-deep); }
 .pillar-list h3 { color: var(--cream); margin: 0; font-size: var(--step-1); }
@@ -182,8 +186,10 @@ ul, ol { margin: 0; padding: 0; }
 .lightbox figure { margin: 0; max-width: 94vw; text-align: center; }
 .lightbox img { max-width: 94vw; max-height: 80vh; width: auto; margin-inline: auto; border-radius: 6px; }
 .lightbox figcaption { margin-top: 12px; font-size: var(--step--1); }
-.lb-btn { position: absolute; background: rgba(252, 247, 242, .14); color: var(--cream); border: 1.5px solid rgba(252, 247, 242, .5); width: 48px; height: 48px; border-radius: 50%; font-size: 28px; line-height: 1; cursor: pointer; }
-.lb-btn:hover { background: var(--cream); color: var(--olive-deep); }
+.lb-btn { position: absolute; background: none; color: var(--cream); border: 0; padding: 0; width: 52px; height: 52px; border-radius: 50%; line-height: 0; cursor: pointer; transition: color .15s, scale .15s; }
+.lb-btn .ic { width: 100%; height: 100%; }
+.lb-btn:hover { color: var(--gold-soft); scale: 1.08; }
+.lb-btn:focus-visible { outline: 3px solid var(--gold-soft); outline-offset: 2px; }
 .lb-prev { left: 14px; top: 50%; translate: 0 -50%; }
 .lb-next { right: 14px; top: 50%; translate: 0 -50%; }
 .lb-close { right: 14px; top: 14px; }
@@ -198,8 +204,8 @@ ul, ol { margin: 0; padding: 0; }
 .faq details { border-bottom: 1px solid var(--line); }
 .faq summary { cursor: pointer; list-style: none; padding: 20px 40px 20px 0; font-weight: 700; position: relative; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; position: absolute; right: 6px; top: 50%; translate: 0 -50%; font-size: 1.6rem; font-weight: 400; color: var(--olive); transition: rotate .2s var(--ease); }
-.faq details[open] summary::after { rotate: 45deg; }
+.faq .faq-ic { position: absolute; right: 4px; top: 50%; translate: 0 -50%; width: 1.8rem; height: 1.8rem; color: var(--olive); transition: rotate .2s var(--ease); }
+.faq details[open] .faq-ic { rotate: 45deg; }
 .faq details p { padding-bottom: 20px; margin: 0; max-width: 62ch; }
 
 /* Form */
@@ -256,7 +262,7 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--er
   .pillar-list { max-width: none; grid-template-columns: repeat(4, 1fr); gap: 20px; }
   .pillar-list details, .pillar-list details[open] { background: rgba(244, 213, 122, .09); border-color: rgba(244, 213, 122, .3); }
   .pillar-list summary { gap: 12px; padding: 24px 20px 14px; cursor: default; pointer-events: none; }
-  .pillar-list summary::after, .pillar-list details[open] summary::after { content: none; }
+  .pillar-list .tg { display: none; }
   .pillar-list li, .pillar-list details { height: 100%; }
   .pillar-list .pi { width: 48px; height: 48px; padding: 8px; }
   .pillar-list h3 { font-size: 1.2rem; white-space: nowrap; }
