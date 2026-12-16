@@ -299,13 +299,16 @@ ul, ol { margin: 0; padding: 0; }
 .rev-bar { display: flex; align-items: center; gap: 20px; margin-top: clamp(32px, 5vw, 56px); }
 .rev-bar[hidden] { display: none; }
 .rev .arr { flex: none; width: 48px; height: 48px; border-radius: 50%; border: 2px solid currentColor; background: transparent; color: inherit; cursor: pointer; display: grid; place-items: center; }
+.rev .pp-play, .rev.paused .pp-pause { display: none; }
+.rev.paused .pp-play { display: inline-flex; }
+@media (prefers-reduced-motion: reduce) { #rev-pp { display: none; } }
 .rev .arr svg { width: 22px; height: 22px; }
 .rev .arr:hover { background: var(--orange); border-color: var(--orange); color: var(--olive-deep); }
 .rev .arr:focus-visible { outline: 3px solid var(--gold-soft); outline-offset: 3px; }
 .rev-count { flex: none; font-weight: 600; font-size: .8rem; letter-spacing: .14em; font-variant-numeric: tabular-nums; }
 .rev-prog { flex: 1; height: 2px; background: rgba(255,255,255,.3); position: relative; overflow: hidden; }
 .rev-prog i { position: absolute; inset: 0; background: var(--orange); transform: scaleX(0); transform-origin: 0 50%; }
-@media (prefers-reduced-motion: no-preference) { .rev-prog i.run { animation: revprog 8s linear forwards; } .rev:hover .rev-prog i, .rev:focus-within .rev-prog i { animation-play-state: paused; } }
+@media (prefers-reduced-motion: no-preference) { .rev-prog i.run { animation: revprog 8s linear forwards; } .rev.paused .rev-prog i { animation-play-state: paused; } }
 @keyframes revprog { to { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) { .rev.live .q { transition: none; transform: none; } .rev-prog i.run { transform: scaleX(1); } }
 .more { margin-top: 28px; }

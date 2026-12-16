@@ -147,6 +147,11 @@
       rp.classList.remove('run'); void rp.offsetWidth; rp.classList.add('run');
     };
     rev.classList.add('live'); $('#rev-bar').hidden = false;
+    var pp = $('#rev-pp');
+    pp.addEventListener('click', function () {
+      var on = rev.classList.toggle('paused');
+      pp.setAttribute('aria-label', on ? 'Play auto-advance' : 'Pause auto-advance');
+    });
     $('#rev-prev').addEventListener('click', function () { rshow(rc - 1); });
     $('#rev-next').addEventListener('click', function () { rshow(rc + 1); });
     rp.addEventListener('animationend', function () { rshow(rc + 1); });
