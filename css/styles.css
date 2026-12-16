@@ -384,7 +384,8 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--er
 
 /* Footer */
 .site-footer { position: relative; isolation: isolate; overflow: hidden; color: var(--cream); padding-block: clamp(100px, 16vw, 220px) 28px; }
-.site-footer::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(37, 40, 5, .5), rgba(37, 40, 5, .94) 85%), var(--olive-deep) url(../assets/img/hw-foot-960.webp) 50% 35% / cover; }
+.site-footer::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(37, 40, 5, .5), rgba(37, 40, 5, .94) 85%), var(--olive-deep) url(../assets/img/hw-foot-960.webp) 50% 85% / cover; }
+@media (max-width: 899px) { .site-footer::before { background-position: 22% 85%; } }
 .site-footer a { color: var(--cream); }
 .foot-big { text-align: center; padding-bottom: clamp(40px, 6vw, 80px); }
 .foot-big .eyebrow { color: var(--gold-soft); }
