@@ -219,6 +219,8 @@ ul, ol { margin: 0; padding: 0; }
 .scene h3 { margin: .12em 0 0; color: var(--gold-soft); } /* sits tight under the season tag */
 .scene .dc p { margin: 0 0 .9em; }
 .scene .badge { margin: 0; }
+@media (max-width: 359px) { .scene .top .map { width: 80px; height: 80px; padding: 17px; top: -40px; right: 14px; } } /* very small phones: smaller map badge so it clears the season tag */
+@media (max-width: 899px) { .dbr { display: none; } } /* phones have the width to keep city and state on one line */
 .scene .btn { align-self: flex-start; margin-top: 50px; } /* room to breathe above the CTA */
 .map { overflow: visible; }
 .map .st { fill: rgba(244, 213, 122, .12); stroke: var(--gold); stroke-width: var(--sw); stroke-linejoin: round; }
