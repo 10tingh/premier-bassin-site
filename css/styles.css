@@ -264,6 +264,8 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--er
 }
 
 /* trip cards: the 4 and 8 hour cards have no outline; the 6 hour card keeps its orange outline */
+/* keep the Experience heading on one line on phones: shrink it to fit rather than wrap */
+#exp-title { white-space: nowrap; font-size: min(var(--step-3), 7.4vw); }
 .trips { margin-top: clamp(24px, 3vw, 40px); }
 .trips .card:not(.card-feature) { border: 2px solid transparent; } /* same 2px border box as the 6 hour card, so the three line up */
 .card-feature { position: relative; }
