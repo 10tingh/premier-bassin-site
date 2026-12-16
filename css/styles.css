@@ -71,6 +71,8 @@ ul, ol { margin: 0; padding: 0; }
 .btn:hover { background: var(--orange-hi); border-color: var(--orange-hi); transform: translateY(-1px); }
 .btn-ghost { background: transparent; color: var(--cream); border-color: var(--cream); }
 .btn-ghost:hover { background: var(--cream); color: var(--olive-deep); border-color: var(--cream); }
+.btn-outline { background: transparent; color: var(--olive-deep); }
+.btn-outline:hover { background: var(--orange); color: var(--olive-deep); }
 .btn-sm { padding: 9px 20px; font-size: var(--step--1); }
 .btn-block { display: block; width: 100%; }
 
@@ -260,6 +262,8 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--er
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 
+/* trip cards: no outline; the 6 hour card stands out by its badge and solid button */
+.trips .card, .trips .card-feature { border: 0; background: #fff; }
 .card-feature { position: relative; }
 .card-feature .badge { position: absolute; top: -14px; left: 28px; margin: 0; }
 
