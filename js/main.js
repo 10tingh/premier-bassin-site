@@ -18,7 +18,7 @@
   });
 
   /* Hero topo lines: contours of a slowly shifting field (marching squares), redrawn ~24fps, desktop only */
-  var cv = $('.topo'), mq = window.matchMedia('(min-width: 900px)'), still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var cv = $('.topo'), mq = window.matchMedia('(min-width: 900px)'), calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (cv && cv.getContext) (function () {
     var ctx = cv.getContext('2d'), CELL = 8, LEVELS = 13, raf = 0, last = 0, onscreen = true, X, Y, A, B, V;
     // [wave x, wave y, phase, drift speed]: each wave drifts at its own pace, so the shapes flex and reshape
@@ -72,7 +72,7 @@
       }
     }
     function frame(now) { raf = requestAnimationFrame(frame); if (now - last < 41 || !onscreen) return; last = now; draw(now / 1000); }
-    function start() { cancelAnimationFrame(raf); if (!mq.matches) return; size(); draw(0); if (!still.matches) raf = requestAnimationFrame(frame); }
+    function start() { cancelAnimationFrame(raf); if (!mq.matches) return; size(); draw(0); if (!calm.matches) raf = requestAnimationFrame(frame); }
     mq.addEventListener('change', start);
     window.addEventListener('resize', function () { if (mq.matches) { size(); draw(last / 1000); } });
     if (window.IntersectionObserver) new IntersectionObserver(function (e) { onscreen = e[0].isIntersecting; }).observe(cv);
@@ -87,6 +87,9 @@
     if (still) setPlay(false);
     else window.addEventListener('load', function () { setTimeout(function () { vid.play().catch(function () { setPlay(false); }); }, 1500); });
     pb.addEventListener('click', function () { setPlay(vid.paused); });
+    // last shot (bass close-up, from CLOSEUP seconds) has its eye near the left edge of the frame: pin the crop left so phones do not trim it
+    var CLOSEUP = 7.6;
+    vid.addEventListener('timeupdate', function () { vid.style.objectPosition = (vid.currentTime >= CLOSEUP ? '0%' : '50%') + ' 30%'; });
   }
 
   /* Lightbox: <dialog> gives focus trapping, Escape and focus return to the thumbnail */
