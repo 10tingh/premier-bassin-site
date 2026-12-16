@@ -383,14 +383,21 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--er
 .status a { color: inherit; font-weight: 700; }
 
 /* Footer */
-.site-footer { background: var(--olive-deep); color: var(--cream); padding-block: 64px 28px; }
-.foot { display: grid; gap: 32px; padding-bottom: 40px; }
-@media (min-width: 800px) { .foot { grid-template-columns: 2fr 1fr; } }
-.foot-brand { font-family: var(--font-display); font-size: var(--step-2); margin-bottom: .3em; }
-.foot p { max-width: 52ch; }
-.foot-h { font-size: var(--step-1); color: var(--gold-soft); }
-.socials { display: flex; gap: 20px; flex-wrap: wrap; }
+.site-footer { position: relative; isolation: isolate; overflow: hidden; color: var(--cream); padding-block: clamp(100px, 16vw, 220px) 28px; }
+.site-footer::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(37, 40, 5, .5), rgba(37, 40, 5, .94) 85%), var(--olive-deep) url(../assets/img/hw-foot-960.webp) 50% 35% / cover; }
 .site-footer a { color: var(--cream); }
+.foot-big { text-align: center; padding-bottom: clamp(40px, 6vw, 80px); }
+.foot-big .eyebrow { color: var(--gold-soft); }
+.foot-sign { font: 600 clamp(2.6rem, 8vw, 6.5rem)/.95 var(--font-display); letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+.foot-mid { display: flex; flex-direction: column; align-items: center; gap: 18px; padding-bottom: 36px; }
+.foot-soc { display: flex; gap: 14px; }
+.foot-soc a { width: 48px; height: 48px; border-radius: 50%; background: var(--gold); color: var(--olive-deep); display: grid; place-items: center; transition: background .2s; }
+.foot-soc a:hover { background: var(--orange); }
+.foot-soc .ic { width: 28px; height: 28px; }
+.foot-mail { font-weight: 700; font-size: 1.1rem; text-decoration: underline; }
+.foot-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 28px; padding-bottom: 28px; font-weight: 500; }
+.foot-nav a { text-decoration: none; }
+.foot-nav a:hover, .foot-mail:hover { color: var(--gold-soft); }
 .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; border-top: 1px solid rgba(252, 247, 242, .2); padding-top: 20px; font-size: var(--step--1); }
 .legal p { margin: 0; }
 
