@@ -285,9 +285,8 @@ ul, ol { margin: 0; padding: 0; }
 .rev { position: relative; isolation: isolate; overflow: hidden; color: var(--cream); background: var(--olive-deep); }
 .rev::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(37,40,5,.72), rgba(37,40,5,.8)), url(../assets/img/img-2900-960.webp) center / cover; }
 @media (min-width: 900px) { .rev::before { background-image: linear-gradient(rgba(37,40,5,.72), rgba(37,40,5,.8)), url(../assets/img/img-2900-1600.webp); } }
-.rev .wrap { position: relative; padding-top: clamp(40px, 7vw, 90px); }
+.rev .wrap { position: relative; }
 .rev .eyebrow { color: var(--gold-soft); }
-.rev-mark { position: absolute; top: -.1em; left: -.04em; font: 600 clamp(8rem, 18vw, 15rem)/.8 var(--font-display); color: var(--gold); opacity: .9; pointer-events: none; user-select: none; }
 .rev .q { margin: 0 0 2.5em; }
 .rev .q blockquote { margin: 0; }
 .rev .u-line { bottom: -.32em; }
