@@ -158,6 +158,36 @@
     rshow(0);
   }
 
+  /* FAQ: topic filter and Show more (6 at a time group, then the rest) */
+  var fqTabs = $('#faq-tabs'), fqMore = $('#faq-more');
+  if (fqTabs) {
+    var fqRows = [].slice.call(document.querySelectorAll('#faq-list details')), fqCat = 'all', fqOpen = false;
+    var fqApply = function () {
+      var n = 0;
+      fqRows.forEach(function (d) {
+        var hit = fqCat === 'all' || d.dataset.cat === fqCat, show = hit && (fqOpen || n < 6);
+        if (hit) { n++; if (show) d.querySelector('.n').textContent = ('0' + n).slice(-2); }
+        d.hidden = !show;
+      });
+      fqMore.hidden = fqOpen || n <= 6;
+    };
+    fqTabs.hidden = false;
+    var fqBtns = [].slice.call(fqTabs.querySelectorAll('button'));
+    fqBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        fqBtns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        fqCat = b.dataset.cat; fqOpen = false; fqApply();
+      });
+    });
+    fqMore.addEventListener('click', function () {
+      var first = fqRows.filter(function (d) { return !d.hidden; }).length;
+      fqOpen = true; fqApply();
+      var next = fqRows.filter(function (d) { return !d.hidden; })[first];
+      if (next) next.querySelector('summary').focus();
+    });
+    fqApply();
+  }
+
   /* Booking form */
   var form = $('#booking-form'), status = $('#form-status');
   var rules = {
