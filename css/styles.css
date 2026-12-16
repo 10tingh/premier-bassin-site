@@ -141,7 +141,7 @@ ul, ol { margin: 0; padding: 0; }
 /* photo tiles: each pillar sits on one of Kevin's photos under an olive fade. All four tiles share three grid rows (photo, heading, text) via subgrid, so heights and headings line up */
 .pillars { position: relative; overflow: hidden; }
 .pillars .wrap { position: relative; z-index: 1; }
-.pillars .u-line, #exp-title .u-line, #dest-title .u-line, #gal-title .u-line { animation: none; clip-path: none; }
+.pillars .u-line, #exp-title .u-line, #dest-title .u-line, #gal-title .u-line, .rev .u-line { animation: none; clip-path: none; }
 .pillars .topo-band { display: block; position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; opacity: .09; pointer-events: none; }
 .pillar-list { list-style: none; margin: 0 0 -20px; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, minmax(300px, 1fr) auto auto); column-gap: 20px; }
 .pillar-list li { position: relative; display: grid; grid-row: span 3; grid-template-rows: subgrid; padding: 0 22px 24px; margin-bottom: 20px; border-radius: 14px; overflow: hidden; isolation: isolate; border: 1px solid rgba(244, 213, 122, .3); background: var(--olive-deep); }
@@ -290,7 +290,7 @@ ul, ol { margin: 0; padding: 0; }
 .rev-mark { position: absolute; top: -.1em; left: -.04em; font: 600 clamp(8rem, 18vw, 15rem)/.8 var(--font-display); color: var(--gold); opacity: .9; pointer-events: none; user-select: none; }
 .rev .q { margin: 0 0 2.5em; }
 .rev .q blockquote { margin: 0; }
-.rev .q .badge { margin-bottom: 1.4em; }
+.rev .u-line { bottom: -.32em; }
 .rev .q p:not(.badge) { margin: 0; max-width: 22em; font: 500 clamp(1.8rem, 4vw, 3.4rem)/1.14 var(--font-display); letter-spacing: -.02em; text-wrap: balance; }
 .rev figcaption { display: flex; align-items: center; gap: 14px; margin-top: clamp(20px, 3vw, 34px); font-weight: 700; font-size: var(--step--1); letter-spacing: .16em; text-transform: uppercase; }
 .rev figcaption::before { content: ""; width: 40px; height: 2px; background: var(--orange); flex: none; }
