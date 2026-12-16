@@ -262,8 +262,8 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--er
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 
-/* trip cards: no outline; the 6 hour card stands out by its badge and solid button */
-.trips .card, .trips .card-feature { border: 0; background: #fff; }
+/* trip cards: the 4 and 8 hour cards have no outline; the 6 hour card keeps its orange outline */
+.trips .card:not(.card-feature) { border: 0; }
 .card-feature { position: relative; }
 .card-feature .badge { position: absolute; top: -14px; left: 28px; margin: 0; }
 
