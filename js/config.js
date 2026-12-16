@@ -15,8 +15,8 @@ window.SITE_CONFIG = {
 
   /* TODO: Tyler to paste the real URLs. Empty values are left out of the page. */
   social: {
-    facebook: '',
+    facebook: 'https://www.facebook.com/captkevin.wolfram',
     instagram: '',
-    youtube: ''
+    youtube: 'https://www.youtube.com/@fellsmerefishinghq'
   }
 };
