@@ -136,6 +136,23 @@
   });
   dlg.addEventListener('close', function () { thumbs[cur].focus(); });
 
+  /* Reviews: one at a time; the timer line finishing moves to the next (no timer under reduced motion) */
+  var rev = $('#reviews'), rq = rev ? [].slice.call(rev.querySelectorAll('.q')) : [];
+  if (rq.length > 1) {
+    var rc = 0, rp = $('#rev-prog'), rn = $('#rev-count');
+    var rshow = function (i) {
+      rc = (i + rq.length) % rq.length;
+      rq.forEach(function (el, k) { el.classList.toggle('on', k === rc); el.inert = k !== rc; });
+      rn.textContent = '0' + (rc + 1) + ' / 0' + rq.length;
+      rp.classList.remove('run'); void rp.offsetWidth; rp.classList.add('run');
+    };
+    rev.classList.add('live'); $('#rev-bar').hidden = false;
+    $('#rev-prev').addEventListener('click', function () { rshow(rc - 1); });
+    $('#rev-next').addEventListener('click', function () { rshow(rc + 1); });
+    rp.addEventListener('animationend', function () { rshow(rc + 1); });
+    rshow(0);
+  }
+
   /* Booking form */
   var form = $('#booking-form'), status = $('#form-status');
   var rules = {

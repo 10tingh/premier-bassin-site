@@ -25,7 +25,7 @@
   <link rel="preload" href="assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/hw-3259-480.avif 480w, assets/img/hw-3259-960.avif 960w, assets/img/hw-3259-1600.avif 1600w" imagesizes="100vw" fetchpriority="high">
-  <link rel="stylesheet" href="css/styles.css?v=1797448332">
+  <link rel="stylesheet" href="css/styles.css?v=1797449495">
 
   <script type="application/ld+json">
 {
@@ -473,16 +473,22 @@
       <button type="button" class="lb-btn lb-close" aria-label="Close photo viewer"><svg class="ic" aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2"/><path d="M165.66,101.66,139.31,128l26.35,26.34a8,8,0,0,1-11.32,11.32L128,139.31l-26.34,26.35a8,8,0,0,1-11.32-11.32L116.69,128,90.34,101.66a8,8,0,0,1,11.32-11.32L128,116.69l26.34-26.35a8,8,0,0,1,11.32,11.32ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg></button>
     </dialog>
 
-    <section class="section tint" id="reviews" aria-labelledby="rev-title">
-      <div class="wrap">
+    <section class="section rev" id="reviews" aria-labelledby="rev-title">
+      <div class="wrap" role="region" aria-roledescription="carousel" aria-label="Guest reviews">
+        <span class="rev-mark" aria-hidden="true">&ldquo;</span>
         <p class="eyebrow">Reviews</p>
-        <h2 id="rev-title">What guests say</h2>
-        <p class="intro">Kind words from guests who have fished with Kevin.</p>
-        <div class="cards3">
-          <!-- TODO: replace with real, curated guest reviews (first name or initial, lake, date, text) -->
-          <figure class="review"><p class="badge">Placeholder review</p><blockquote><p>Placeholder text. Replace with a real guest review.</p></blockquote><figcaption>First name, Lake, Month Year</figcaption></figure>
-          <figure class="review"><p class="badge">Placeholder review</p><blockquote><p>Placeholder text. Replace with a real guest review.</p></blockquote><figcaption>First name, Lake, Month Year</figcaption></figure>
-          <figure class="review"><p class="badge">Placeholder review</p><blockquote><p>Placeholder text. Replace with a real guest review.</p></blockquote><figcaption>First name, Lake, Month Year</figcaption></figure>
+        <h2 id="rev-title" class="visually-hidden">What guests say</h2>
+        <!-- TODO: replace with real, curated guest reviews (first name or initial, lake, date, text) -->
+        <div class="slides" id="rev-slides" aria-live="off">
+            <figure class="q" role="group" aria-roledescription="slide" aria-label="1 of 3"><p class="badge">Placeholder review</p><blockquote><p>Placeholder text. Replace with a real guest review from Kevin.</p></blockquote><figcaption>First name, Lake Geneva, Month Year</figcaption></figure>
+            <figure class="q" role="group" aria-roledescription="slide" aria-label="2 of 3"><p class="badge">Placeholder review</p><blockquote><p>Placeholder text. A second real guest review goes here.</p></blockquote><figcaption>First name, Headwaters Lake, Month Year</figcaption></figure>
+            <figure class="q" role="group" aria-roledescription="slide" aria-label="3 of 3"><p class="badge">Placeholder review</p><blockquote><p>Placeholder text. A third real guest review goes here, and it can run a little longer than the others.</p></blockquote><figcaption>First name, Lake Geneva, Month Year</figcaption></figure>
+        </div>
+        <div class="rev-bar" id="rev-bar" hidden>
+          <button type="button" class="arr" id="rev-prev" aria-label="Previous review"><svg class="ic" aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M112,56V200L40,128Z" opacity="0.2"/><path d="M216,120H120V56a8,8,0,0,0-13.66-5.66l-72,72a8,8,0,0,0,0,11.32l72,72A8,8,0,0,0,120,200V136h96a8,8,0,0,0,0-16ZM104,180.69,51.31,128,104,75.31Z"/></svg></button>
+          <button type="button" class="arr" id="rev-next" aria-label="Next review"><svg class="ic" aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M216,128l-72,72V56Z" opacity="0.2"/><path d="M221.66,122.34l-72-72A8,8,0,0,0,136,56v64H40a8,8,0,0,0,0,16h96v64a8,8,0,0,0,13.66,5.66l72-72A8,8,0,0,0,221.66,122.34ZM152,180.69V75.31L204.69,128Z"/></svg></button>
+          <span class="rev-count" id="rev-count" aria-hidden="true"></span>
+          <span class="rev-prog" aria-hidden="true"><i id="rev-prog"></i></span>
         </div>
       </div>
     </section>
@@ -699,6 +705,6 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 -->
   <script src="js/config.js?v=1797367332"></script>
-  <script src="js/main.js?v=1797448332"></script>
+  <script src="js/main.js?v=1797449495"></script>
 </body>
 </html>
