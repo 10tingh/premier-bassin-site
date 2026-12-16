@@ -95,13 +95,26 @@
 
   /* Lightbox: <dialog> gives focus trapping, Escape and focus return to the thumbnail */
   var dlg = $('.lightbox'), lbImg = $('img', dlg), lbCap = $('figcaption', dlg);
-  var thumbs = Array.prototype.slice.call(document.querySelectorAll('.thumb')), cur = 0;
+  var allThumbs = Array.prototype.slice.call(document.querySelectorAll('.thumb')), thumbs = allThumbs, cur = 0;
   function show(i) {
     cur = (i + thumbs.length) % thumbs.length;
     var t = thumbs[cur];
     lbImg.src = t.dataset.full; lbImg.alt = t.dataset.alt; lbCap.textContent = t.dataset.caption;
   }
-  thumbs.forEach(function (t, i) { t.addEventListener('click', function () { show(i); dlg.showModal(); }); });
+  allThumbs.forEach(function (t) { t.addEventListener('click', function () { show(thumbs.indexOf(t)); dlg.showModal(); }); });
+  /* Gallery filter: All / Lake Geneva / Headwaters Lake; the lightbox only steps through what is showing */
+  var gTabs = $('#gal-tabs');
+  if (gTabs) {
+    gTabs.hidden = false;
+    var gBtns = Array.prototype.slice.call(gTabs.querySelectorAll('button'));
+    gBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        gBtns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        allThumbs.forEach(function (t) { t.parentNode.hidden = b.dataset.lake !== 'all' && t.parentNode.dataset.lake !== b.dataset.lake; });
+        thumbs = allThumbs.filter(function (t) { return !t.parentNode.hidden; });
+      });
+    });
+  }
   $('.lb-prev', dlg).addEventListener('click', function () { show(cur - 1); });
   $('.lb-next', dlg).addEventListener('click', function () { show(cur + 1); });
   $('.lb-close', dlg).addEventListener('click', function () { dlg.close(); });

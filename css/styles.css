@@ -141,7 +141,7 @@ ul, ol { margin: 0; padding: 0; }
 /* photo tiles: each pillar sits on one of Kevin's photos under an olive fade. All four tiles share three grid rows (photo, heading, text) via subgrid, so heights and headings line up */
 .pillars { position: relative; overflow: hidden; }
 .pillars .wrap { position: relative; z-index: 1; }
-.pillars .u-line, #exp-title .u-line, #dest-title .u-line { animation: none; clip-path: none; }
+.pillars .u-line, #exp-title .u-line, #dest-title .u-line, #gal-title .u-line { animation: none; clip-path: none; }
 .pillars .topo-band { display: block; position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; opacity: .09; pointer-events: none; }
 .pillar-list { list-style: none; margin: 0 0 -20px; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, minmax(300px, 1fr) auto auto); column-gap: 20px; }
 .pillar-list li { position: relative; display: grid; grid-row: span 3; grid-template-rows: subgrid; padding: 0 22px 24px; margin-bottom: 20px; border-radius: 14px; overflow: hidden; isolation: isolate; border: 1px solid rgba(244, 213, 122, .3); background: var(--olive-deep); }
@@ -205,6 +205,9 @@ ul, ol { margin: 0; padding: 0; }
 .dest-tabs[hidden] { display: none; }
 .dest-tabs button { font: 700 var(--step--1)/1 var(--font-body); padding: 11px 18px; border-radius: 99px; border: 2px solid var(--orange); background: transparent; color: var(--olive-deep); cursor: pointer; }
 .dest-tabs button:hover, .dest-tabs button[aria-pressed="true"] { background: var(--orange); }
+.dest-tabs button { white-space: nowrap; }
+#gal-tabs { gap: 6px; flex-wrap: wrap; }
+@media (max-width: 480px) { #gal-tabs button { padding: 10px 13px; } }
 .dest-tabs button:focus-visible { outline: 3px solid var(--olive); outline-offset: 2px; }
 .stage { display: grid; gap: 20px; }
 .scene { position: relative; border-radius: var(--radius); overflow: hidden; background: var(--olive-deep); color: var(--cream); }
@@ -255,6 +258,7 @@ ul, ol { margin: 0; padding: 0; }
 /* Gallery */
 .gallery { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
 .gallery li { display: contents; }
+.gallery li[hidden] { display: none; }
 .thumb { padding: 0; border: 0; background: var(--olive-deep); cursor: zoom-in; border-radius: 8px; overflow: hidden; aspect-ratio: 3 / 4; }
 .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: transform .5s var(--ease); }
 .thumb:hover img { transform: scale(1.04); }
