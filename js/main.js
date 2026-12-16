@@ -17,6 +17,44 @@
     if (a.dataset.lake) $('#f-lake').value = a.dataset.lake;
   });
 
+  /* Hero topo lines: contours of a slowly shifting field (marching squares), redrawn ~24fps, desktop only */
+  var cv = $('.topo'), mq = window.matchMedia('(min-width: 900px)'), still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (cv && cv.getContext) (function () {
+    var ctx = cv.getContext('2d'), CELL = 14, LEVELS = 13, raf = 0, last = 0, onscreen = true;
+    // [wave x, wave y, phase, drift speed]: each wave drifts at its own pace, so the shapes flex and reshape
+    var W = [[1,0,.9,.021],[0,1,1.7,-.017],[1,1,.4,.026],[2,1,2.2,-.031],[1,2,1.1,.024],[2,2,.3,-.019],[3,1,.5,.035],[1,3,.2,-.028]]
+      .map(function (w, k) { return { a: w[0], b: w[1], ph: w[2] + k, v: w[3], amp: 1 / Math.hypot(w[0], w[1]) }; });
+    var AMP = W.reduce(function (s, w) { return s + w.amp; }, 0);
+    function size() { cv.width = cv.clientWidth; cv.height = cv.clientHeight; }
+    function draw(t) {
+      var w = cv.width, h = cv.height, nx = Math.ceil(w / CELL) + 1, ny = Math.ceil(h / CELL) + 1, g = [], i, j, k;
+      for (j = 0; j < ny; j++) { g[j] = []; for (i = 0; i < nx; i++) {
+        var x = i * CELL / 900, y = j * CELL / 900, s = 0;
+        for (k = 0; k < W.length; k++) s += W[k].amp * Math.sin(6.2832 * (W[k].a * x + W[k].b * y) + W[k].ph + W[k].v * t);
+        g[j][i] = s; } }
+      ctx.clearRect(0, 0, w, h); ctx.strokeStyle = '#F4D57A'; ctx.lineWidth = 1.5; ctx.lineCap = 'round';
+      for (var L = 1; L <= LEVELS; L++) {
+        var lv = -AMP * .7 + 1.4 * AMP * L / (LEVELS + 1); ctx.beginPath();
+        for (j = 0; j < ny - 1; j++) for (i = 0; i < nx - 1; i++) {
+          var a = g[j][i], b = g[j][i + 1], c = g[j + 1][i + 1], d = g[j + 1][i], m = (a > lv) * 8 + (b > lv) * 4 + (c > lv) * 2 + (d > lv);
+          if (m === 0 || m === 15) continue;
+          var px = i * CELL, py = j * CELL,
+            T = [px + CELL * (lv - a) / (b - a), py], R = [px + CELL, py + CELL * (lv - b) / (c - b)],
+            B = [px + CELL * (lv - d) / (c - d), py + CELL], Lf = [px, py + CELL * (lv - a) / (d - a)],
+            S = { 1: [Lf, B], 2: [B, R], 3: [Lf, R], 4: [T, R], 5: [T, Lf, B, R], 6: [T, B], 7: [T, Lf], 8: [T, Lf], 9: [T, B], 10: [T, R, Lf, B], 11: [T, R], 12: [Lf, R], 13: [B, R], 14: [Lf, B] }[m];
+          for (k = 0; k < S.length; k += 2) { ctx.moveTo(S[k][0], S[k][1]); ctx.lineTo(S[k + 1][0], S[k + 1][1]); }
+        }
+        ctx.stroke();
+      }
+    }
+    function frame(now) { raf = requestAnimationFrame(frame); if (now - last < 41 || !onscreen) return; last = now; draw(now / 1000); }
+    function start() { cancelAnimationFrame(raf); if (!mq.matches) return; size(); draw(0); if (!still.matches) raf = requestAnimationFrame(frame); }
+    mq.addEventListener('change', start);
+    window.addEventListener('resize', function () { if (mq.matches) { size(); draw(last / 1000); } });
+    if (window.IntersectionObserver) new IntersectionObserver(function (e) { onscreen = e[0].isIntersecting; }).observe(cv);
+    start();
+  })();
+
   /* Hero video: off for reduced motion, pause button otherwise */
   var vid = $('.hero-video'), pb = $('.hero-pause');
   if (vid && pb) {
