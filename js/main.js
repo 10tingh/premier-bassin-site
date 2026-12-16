@@ -152,5 +152,45 @@
       .then(function () { btn.disabled = false; btn.textContent = 'Send my request'; });
   });
 
+  // Destinations: on desktop the two lakes share one stage and a draggable handle sweeps between them; phones keep the stacked cards
+  var stage = $('#stage');
+  if (stage) (function () {
+    var knob = $('.knob', stage), hint = $('.hint', stage), tabs = [].slice.call(document.querySelectorAll('.dest-tabs button')), box = $('.dest-tabs'),
+      wide = window.matchMedia('(min-width: 900px)'), x = 50, anim = 0, drag = false, LO = 2, HI = 98;
+    function set(v) {
+      x = Math.max(LO, Math.min(HI, v)); stage.style.setProperty('--x', x + '%'); knob.setAttribute('aria-valuenow', Math.round(x));
+      tabs.forEach(function (b) { b.setAttribute('aria-pressed', String((+b.dataset.go === 100 && x >= HI - 1) || (+b.dataset.go === 0 && x <= LO + 1))); });
+    }
+    function go(to) {
+      cancelAnimationFrame(anim); to = to === 100 ? HI : LO;
+      if (calm.matches) return set(to);
+      var from = x, t0 = performance.now();
+      (function f(t) { var p = Math.min(1, (t - t0) / 450); set(from + (to - from) * (1 - Math.pow(1 - p, 3))); if (p < 1) anim = requestAnimationFrame(f); })(t0);
+    }
+    function pos(e) { var r = stage.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100); }
+    function layout() {
+      stage.classList.toggle('drag', wide.matches); box.hidden = !wide.matches; $('.handle', stage).hidden = !wide.matches; if (hint) hint.hidden = !wide.matches || hint.dataset.done === '1';
+    }
+    stage.addEventListener('pointerdown', function (e) {
+      if (!wide.matches || e.target.closest('a, .dc')) return;
+      drag = true; cancelAnimationFrame(anim); stage.setPointerCapture(e.pointerId); pos(e); if (hint) { hint.dataset.done = '1'; hint.hidden = true; }
+    });
+    stage.addEventListener('pointermove', function (e) { if (drag) pos(e); });
+    stage.addEventListener('pointerup', function () { drag = false; });
+    stage.addEventListener('pointercancel', function () { drag = false; });
+    knob.addEventListener('keydown', function (e) {
+      var d = { ArrowLeft: -5, ArrowRight: 5 }[e.key];
+      if (d) { e.preventDefault(); set(x + d); } else if (e.key === 'Home') { e.preventDefault(); set(LO); } else if (e.key === 'End') { e.preventDefault(); set(HI); }
+    });
+    tabs.forEach(function (b) { b.addEventListener('click', function () { go(+b.dataset.go); }); });
+    (wide.addEventListener ? wide.addEventListener('change', layout) : wide.addListener(layout));
+    // the state outlines draw in once, when the section scrolls into view
+    if (!calm.matches && window.IntersectionObserver) {
+      stage.classList.add('anim');
+      new IntersectionObserver(function (en, o) { if (en[0].isIntersecting) { stage.classList.add('in'); o.disconnect(); } }, { threshold: .25 }).observe(stage);
+    }
+    set(50); layout();
+  })();
+
   var y = $('#year'); if (y) y.textContent = new Date().getFullYear();
 })();
