@@ -141,7 +141,7 @@ ul, ol { margin: 0; padding: 0; }
 /* photo tiles: each pillar sits on one of Kevin's photos under an olive fade. All four tiles share three grid rows (photo, heading, text) via subgrid, so heights and headings line up */
 .pillars { position: relative; overflow: hidden; }
 .pillars .wrap { position: relative; z-index: 1; }
-.pillars .u-line { animation: none; clip-path: none; }
+.pillars .u-line, #exp-title .u-line { animation: none; clip-path: none; }
 .pillars .topo-band { display: block; position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; opacity: .09; pointer-events: none; }
 .pillar-list { list-style: none; margin: 0 0 -20px; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, minmax(300px, 1fr) auto auto); column-gap: 20px; }
 .pillar-list li { position: relative; display: grid; grid-row: span 3; grid-template-rows: subgrid; padding: 0 22px 24px; margin-bottom: 20px; border-radius: 14px; overflow: hidden; isolation: isolate; border: 1px solid rgba(244, 213, 122, .3); background: var(--olive-deep); }
