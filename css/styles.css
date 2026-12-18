@@ -199,7 +199,7 @@ ul, ol { margin: 0; padding: 0; }
 .ph { position: relative; margin: 0 14px 14px 0; min-height: 300px; isolation: isolate; container-type: inline-size; }
 .ph::before { content: ""; position: absolute; inset: 0; transform: translate(14px, 14px); background: var(--gold); border-radius: var(--radius); z-index: -2; }
 .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; border-radius: var(--radius); z-index: -1; }
-.ph figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 56px 14px 14px; color: var(--cream); font-weight: 500; font-size: clamp(.6rem, calc((100cqi - 28px) / 27), .85rem); line-height: 1.35; text-wrap: balance; background: linear-gradient(180deg, rgba(37, 40, 5, 0), rgba(37, 40, 5, .85)); border-radius: 0 0 var(--radius) var(--radius); }
+.ph figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 56px 10px 12px; color: var(--cream); font-weight: 500; font-size: clamp(.55rem, calc((100cqi - 20px) / 28.5), .85rem); line-height: 1.35; text-wrap: balance; background: linear-gradient(180deg, rgba(37, 40, 5, 0), rgba(37, 40, 5, .85)); border-radius: 0 0 var(--radius) var(--radius); }
 @media (min-width: 900px) { .incl { grid-template-columns: 5fr 7fr; grid-template-rows: auto 1fr; } .incl .ph { grid-column: 1; grid-row: 1 / 3; min-height: 340px; margin: 0 24px 24px 0; } .incl .panel { grid-column: 2; } .ph::before { transform: translate(24px, 24px); } }
 /* parentheses: italic and a touch smaller (spans added in the template; build.js adds them to FAQ answers) */
 .paren { font-style: italic; font-size: .9em; }
