@@ -159,12 +159,12 @@ ul, ol { margin: 0; padding: 0; }
 .pillar-list p { grid-row: 3; margin: 0; }
 .pillar-list h3 { margin: 0; font-size: 1.75rem; line-height: 1.1; color: var(--gold-soft); }
 .pillar-list .pi { width: 48px; height: 48px; padding: 9px; border-radius: 50%; box-sizing: border-box; background: var(--gold); color: var(--olive-deep); }
-.p-pursuit { --img: url(../assets/img/hw-3074-960.jpg); --pos: 50% 0%; }
+.p-pursuit { --img: url(../assets/img/img-3281-960.jpg); --pos: 48% 0%; }
 .p-knowledge { --img: url(../assets/img/img-4923-960.jpg); --pos: 77% 100%; --size: auto 135%; }
 .p-adventure { --img: url(../assets/img/img-2925-960.jpg); --pos: 62% 100%; --size: auto 130%; }
 .p-connection { --img: url(../assets/img/lg-3919-960.jpg); --pos: 50% 0%; }
 @supports (background-image: image-set(url(a.avif) type("image/avif"))) {
-  .p-pursuit { --img: image-set(url(../assets/img/hw-3074-960.avif) type("image/avif"), url(../assets/img/hw-3074-960.jpg) type("image/jpeg")); }
+  .p-pursuit { --img: image-set(url(../assets/img/img-3281-960.avif) type("image/avif"), url(../assets/img/img-3281-960.jpg) type("image/jpeg")); }
   .p-knowledge { --img: image-set(url(../assets/img/img-4923-960.avif) type("image/avif"), url(../assets/img/img-4923-960.jpg) type("image/jpeg")); }
   .p-adventure { --img: image-set(url(../assets/img/img-2925-960.avif) type("image/avif"), url(../assets/img/img-2925-960.jpg) type("image/jpeg")); }
   .p-connection { --img: image-set(url(../assets/img/lg-3919-960.avif) type("image/avif"), url(../assets/img/lg-3919-960.jpg) type("image/jpeg")); }
@@ -332,8 +332,8 @@ ul, ol { margin: 0; padding: 0; }
 .faq .pl .ic { width: 26px; height: 26px; }
 .faq summary:hover .pl { background: var(--orange); border-color: var(--orange); }
 .faq details[open] .pl { background: var(--orange); border-color: var(--orange); }
-.faq .pl .ic { transition: scale .25s var(--ease); }
-.faq details[open] .pl .ic { scale: -1 1; } /* the bass turns around when the answer opens */
+.faq .pl .ic { transition: rotate .25s var(--ease); }
+.faq details[open] .pl .ic { rotate: 90deg; } /* the fish turns a quarter turn when the answer opens */
 .faq .ans { padding: 0 0 26px 3.2rem; max-width: 62ch; font-size: var(--step-0); }
 .faq .ans p { margin: 0; }
 @media (max-width: 700px) { .faq .n { display: none; } .faq .ans { padding-left: 0; } }
