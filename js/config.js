@@ -8,7 +8,7 @@ window.SITE_CONFIG = {
 
   /* The part after /f/ in https://formspree.io/f/XXXXXXXX. While this is empty or starts with "PASTE"
      the form sends nothing and shows a "not connected yet" message with an email link. */
-  formspreeFormId: 'PASTE_FORMSPREE_ID',
+  formspreeFormId: 'xvkrbvpz',
 
   prices: { trip4: 400, trip6: 500, trip8: 600, extraGuest: 100, deposit: 100 },
   seasons: { headwaters: 'November to May', lakeGeneva: 'May to November' },
