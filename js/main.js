@@ -193,7 +193,7 @@
   var rules = {
     name: function (v) { return v.trim() ? '' : 'Please enter your name.'; },
     email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'Please enter a valid email address, like name@example.com.'; },
-    phone: function (v) { return v.replace(/\D/g, '').length >= 7 ? '' : 'Please enter a phone number Kevin can text.'; },
+    phone: function (v) { return v.replace(/\D/g, '').length >= 7 ? '' : 'Please enter a phone number Capt Kevin can reach you at.'; },
     lake: function (v) { return v ? '' : 'Please choose a lake.'; }
   };
   function check(name) {
@@ -215,16 +215,16 @@
     if (firstBad) { firstBad.focus(); return; }
 
     var id = cfg.formspreeFormId;
-    if (!id || /^PASTE/i.test(id)) { say('bad', 'The booking form is not connected yet. Please email Kevin at ' + mailLink + ' for now.'); return; }
+    if (!id || /^PASTE/i.test(id)) { say('bad', 'The booking form is not connected yet. Please email Capt Kevin at ' + mailLink + ' for now.'); return; }
 
     var btn = $('button[type=submit]', form); btn.disabled = true; btn.textContent = 'Sending...';
     fetch('https://formspree.io/f/' + id, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
       .then(function (r) {
         if (!r.ok) throw new Error(r.status);
         form.reset(); form.elements.guests.value = '2';
-        say('ok', 'Thanks! Your request is in. Kevin will reply soon to talk through the day. No payment is needed yet.');
+        say('ok', 'Thanks! Your request is in. Capt Kevin will reply soon to talk through the day. No payment is needed yet.');
       })
-      .catch(function () { say('bad', 'Sorry, that did not send. Please try again, or email Kevin at ' + mailLink + '.'); })
+      .catch(function () { say('bad', 'Sorry, that did not send. Please try again, or email Capt Kevin at ' + mailLink + '.'); })
       .then(function () { btn.disabled = false; btn.textContent = 'Send my request'; });
   });
 
