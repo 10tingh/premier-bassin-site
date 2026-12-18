@@ -4,19 +4,19 @@
 window.SITE_CONFIG = {
   siteUrl: 'https://premierbassin.com/',
 
-  contactEmail: 'kevinwolframfishing@gmail.com',
+  contactEmail: 'PremierBassin@gmail.com',
 
   /* The part after /f/ in https://formspree.io/f/XXXXXXXX. While this is empty or starts with "PASTE"
      the form sends nothing and shows a "not connected yet" message with an email link. */
   formspreeFormId: 'PASTE_FORMSPREE_ID',
 
   prices: { trip4: 400, trip6: 500, trip8: 600, extraGuest: 100, deposit: 100 },
-  seasons: { lakeGeneva: 'May to November', headwaters: 'November to May' },
+  seasons: { headwaters: 'November to May', lakeGeneva: 'May to November' },
 
-  /* TODO: Tyler to paste the real URLs. Empty values are left out of the page. */
+  /* Social URLs. Empty values are left out of the page. */
   social: {
     facebook: 'https://www.facebook.com/captkevin.wolfram',
-    instagram: '',
-    youtube: 'https://www.youtube.com/@fellsmerefishinghq'
+    instagram: 'https://www.instagram.com/kevin_wolfram_fishing/',
+    youtube: 'https://www.youtube.com/@PremierBassin'
   }
 };
