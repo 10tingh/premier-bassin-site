@@ -247,6 +247,7 @@ ul, ol { margin: 0; padding: 0; }
   .stage.drag .scene img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
   .stage.drag .scene::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(37, 40, 5, .1), rgba(37, 40, 5, .35)); }
   .stage.drag .scene.hw { clip-path: inset(0 calc(100% - var(--x)) 0 0); z-index: 2; }
+  .stage.drag .scene.lg { z-index: 1; } /* both scenes get their own stacking layer, so the Headwaters layer wipes the Lake Geneva card as the handle passes over it */
   .stage.drag .dc { position: absolute; z-index: 2; top: 50%; translate: 0 -50%; width: min(440px, calc(50% - 56px)); padding: 26px 28px; border-radius: 14px; background: rgba(37, 40, 5, .88); backdrop-filter: blur(4px); cursor: default; }
   .stage.drag .scene.hw .dc { left: 28px; } .stage.drag .scene.lg .dc { right: 28px; }
   .stage.drag .top .map { position: static; width: auto; height: 96px; padding: 0; border-radius: 0; background: none; box-shadow: none; }
