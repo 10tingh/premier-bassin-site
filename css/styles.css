@@ -328,7 +328,7 @@ ul, ol { margin: 0; padding: 0; }
 .faq summary { cursor: pointer; list-style: none; display: flex; gap: 18px; align-items: center; padding: 24px 0; font: 600 clamp(1.25rem, 2.4vw, 1.9rem)/1.2 var(--font-display); }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary:focus-visible { outline: 3px solid var(--olive); outline-offset: 2px; }
-.faq .n { font: 700 .8rem var(--font-body); letter-spacing: .14em; color: var(--orange); width: 2.2rem; flex: none; }
+.faq .n { font: 700 .8rem var(--font-body); letter-spacing: .14em; color: var(--olive); width: 2.2rem; flex: none; }
 .faq .pl { margin-left: auto; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--olive-deep); display: grid; place-items: center; flex: none; transition: background .2s, border-color .2s, rotate .2s var(--ease); }
 .faq .pl .ic { width: 26px; height: 26px; }
 .faq summary:hover .pl { background: var(--orange); border-color: var(--orange); }
