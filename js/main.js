@@ -143,7 +143,8 @@
     var rshow = function (i) {
       rc = (i + rq.length) % rq.length;
       rq.forEach(function (el, k) { el.classList.toggle('on', k === rc); el.inert = k !== rc; });
-      rn.textContent = '0' + (rc + 1) + ' / 0' + rq.length;
+      var z = function (n) { return (n < 10 ? '0' : '') + n; };
+      rn.textContent = z(rc + 1) + ' / ' + z(rq.length);
       rp.classList.remove('run'); void rp.offsetWidth; rp.classList.add('run');
     };
     rev.classList.add('live'); $('#rev-bar').hidden = false;
