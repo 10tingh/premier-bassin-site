@@ -15,8 +15,8 @@ window.SITE_CONFIG = {
 
   /* Social URLs. Empty values are left out of the page. */
   social: {
-    facebook: 'https://www.facebook.com/captkevin.wolfram',
-    instagram: 'https://www.instagram.com/kevin_wolfram_fishing/',
+    facebook: 'https://www.facebook.com/PremierBassin/',
+    instagram: 'https://www.instagram.com/premierbassin/',
     youtube: 'https://www.youtube.com/@PremierBassin'
   }
 };
