@@ -129,26 +129,42 @@ ul, ol { margin: 0; padding: 0; }
 .hero-pause { position: absolute; right: 16px; bottom: 16px; z-index: 2; background: rgba(37, 40, 5, .75); color: var(--cream); border: 1.5px solid var(--cream); border-radius: 99px; padding: 8px 16px; font: 600 var(--step--1)/1 var(--font-body); cursor: pointer; }
 @media (min-width: 900px) { .hero-video { left: 60%; width: 40%; } }
 
-/* Golden Ticket Giveaway banner: index.html keeps it hidden, js/main.js shows it only between giveaway.start and giveaway.end in js/config.js */
+/* Golden Ticket Giveaway banner: overlays the top of the hero, under the nav. index.html keeps it hidden; js/main.js shows it only between giveaway.start and giveaway.end in js/config.js */
 .giveaway[hidden] { display: none; }
-.giveaway { background: var(--olive-deep); color: var(--olive-deep); padding-block: clamp(28px, 4vw, 48px); }
-.ticket { --notch: 14px; --stub: 0px; position: relative; display: grid; gap: 20px; justify-items: start; background: linear-gradient(135deg, var(--gold-soft), var(--gold) 55%, #C99A1E); border-radius: var(--radius); padding: 24px; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
-.ticket-stub { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: var(--step--1); letter-spacing: .12em; text-transform: uppercase; line-height: 1.3; padding-bottom: 20px; border-bottom: 2px dashed rgba(37, 40, 5, .45); width: 100%; }
-.ticket-stub .ic { width: 38px; height: 38px; }
-.ticket-body .eyebrow { color: var(--olive-deep); margin-bottom: .4em; }
-.ticket-body h2 { font-size: var(--step-2); margin-bottom: .35em; }
-.ticket-body p:last-child { margin: 0; max-width: 56ch; }
+.giveaway { position: absolute; top: 0; left: 0; right: 0; z-index: 4; color: var(--olive-deep); overflow: hidden; isolation: isolate;
+  background: linear-gradient(100deg, #9A6F12 0%, #DAB02A 14%, #FFF0A8 27%, #E7BE3A 38%, #B98A17 52%, #F4D57A 66%, #FFF3BE 74%, #D7A826 86%, #A87B14 100%);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .65), inset 0 -2px 0 rgba(120, 82, 6, .45);
+  animation: gv-drop .7s var(--ease) both; }
+/* ticket stitching */
+.giveaway::before { content: ""; position: absolute; inset: 5px; border: 1.5px dashed rgba(70, 48, 4, .4); border-radius: 6px; pointer-events: none; }
+/* light glinting across the gold */
+.giveaway::after { content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; width: 38%; z-index: 1; pointer-events: none; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .85) 50%, transparent); transform: translateX(-130%) skewX(-18deg); animation: gv-sheen 5.5s 1.2s ease-in-out infinite; }
+.gv-bar { position: relative; z-index: 2; display: flex; align-items: center; gap: 14px; padding-block: 14px; }
+.gv-star { width: 30px; height: 30px; flex: none; filter: drop-shadow(0 1px 0 rgba(255, 255, 255, .6)); }
+.gv-text { margin: 0; line-height: 1.3; display: flex; flex-direction: column; flex: 1; min-width: 0; font-size: var(--step--1); }
+.gv-text strong { font-family: var(--font-display); font-size: var(--step-1); font-weight: 700; letter-spacing: -.005em; text-shadow: 0 1px 0 rgba(255, 255, 255, .5); }
+.giveaway .btn-sm { flex: none; box-shadow: 0 3px 10px rgba(37, 40, 5, .35); }
 .btn-dark { background: var(--olive-deep); border-color: var(--olive-deep); color: var(--cream); }
 .btn-dark:hover { background: var(--olive); border-color: var(--olive); }
-.ticket .btn:focus-visible { outline-color: var(--olive-deep); }
-@media (min-width: 900px) {
-  .ticket { grid-template-columns: 180px 1fr auto; align-items: center; gap: 0 32px; padding: 32px 36px 32px 0; }
-  .ticket-stub { flex-direction: column; justify-content: center; text-align: center; padding: 0 0 0 0; border-bottom: 0; border-right: 2px dashed rgba(37, 40, 5, .45); align-self: stretch; }
-  .ticket-stub .ic { width: 52px; height: 52px; }
-  .ticket::before, .ticket::after { content: ""; position: absolute; left: calc(180px - var(--notch)); width: calc(2 * var(--notch)); height: calc(2 * var(--notch)); border-radius: 50%; background: var(--olive-deep); }
-  .ticket::before { top: calc(-1 * var(--notch)); }
-  .ticket::after { bottom: calc(-1 * var(--notch)); }
+.giveaway .btn:focus-visible { outline-color: var(--olive-deep); }
+/* twinkling sparkles */
+.spark { position: absolute; z-index: 1; width: 14px; height: 14px; background: #fff; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); opacity: 0; pointer-events: none; animation: gv-twinkle 4s ease-in-out infinite; }
+.spark.s1 { left: 22%; top: 18%; animation-delay: .6s; }
+.spark.s2 { left: 58%; top: 62%; width: 10px; height: 10px; animation-delay: 2s; }
+.spark.s3 { left: 81%; top: 14%; width: 12px; height: 12px; animation-delay: 3.1s; }
+@keyframes gv-sheen { 0%, 55% { transform: translateX(-130%) skewX(-18deg); } 100% { transform: translateX(380%) skewX(-18deg); } }
+@keyframes gv-twinkle { 0%, 70%, 100% { opacity: 0; transform: scale(.3) rotate(0); } 80% { opacity: 1; transform: scale(1) rotate(45deg); } 90% { opacity: 0; transform: scale(.4) rotate(90deg); } }
+@keyframes gv-drop { from { transform: translateY(-100%); } to { transform: none; } }
+@media (max-width: 640px) {
+  .gv-bar { flex-wrap: wrap; row-gap: 10px; padding-block: 12px; }
+  .gv-star { width: 24px; height: 24px; }
+  .gv-text { flex-basis: calc(100% - 40px); }
+  .gv-text strong { font-size: 1.05rem; }
+  .giveaway .btn-sm { width: 100%; text-align: center; }
 }
+/* while the banner is up, nudge the headline block down so it clears it */
+.hero:has(.giveaway:not([hidden])) .hero-text { top: calc(40% + 36px); }
+@media (prefers-reduced-motion: reduce) { .giveaway, .giveaway::after, .spark { animation: none; } .giveaway::after, .spark { display: none; } }
 
 /* Story */
 .split { display: grid; gap: 40px; align-items: center; }
