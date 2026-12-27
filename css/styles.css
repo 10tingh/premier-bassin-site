@@ -140,7 +140,7 @@ ul, ol { margin: 0; padding: 0; }
 /* light glinting across the gold */
 .giveaway::after { content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; width: 38%; z-index: 1; pointer-events: none; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .85) 50%, transparent); transform: translateX(-130%) skewX(-18deg); animation: gv-sheen 5.5s 1.2s ease-in-out infinite; }
 .gv-bar { position: relative; z-index: 2; display: flex; align-items: center; gap: 14px; padding-block: 14px; }
-.gv-star { width: 30px; height: 30px; flex: none; filter: drop-shadow(0 1px 0 rgba(255, 255, 255, .6)); }
+.gv-icon { width: 30px; height: 30px; flex: none; filter: drop-shadow(0 1px 0 rgba(255, 255, 255, .6)); }
 .gv-text { margin: 0; line-height: 1.3; display: flex; flex-direction: column; flex: 1; min-width: 0; font-size: var(--step--1); }
 .gv-text strong { font-family: var(--font-display); font-size: var(--step-1); font-weight: 700; letter-spacing: -.005em; text-shadow: 0 1px 0 rgba(255, 255, 255, .5); }
 .giveaway .btn-sm { flex: none; box-shadow: 0 3px 10px rgba(37, 40, 5, .35); }
@@ -157,7 +157,7 @@ ul, ol { margin: 0; padding: 0; }
 @keyframes gv-drop { from { transform: translateY(-100%); } to { transform: none; } }
 @media (max-width: 640px) {
   .gv-bar { flex-wrap: wrap; row-gap: 10px; padding-block: 12px; }
-  .gv-star { width: 24px; height: 24px; }
+  .gv-icon { width: 24px; height: 24px; }
   .gv-text { flex-basis: calc(100% - 40px); }
   .gv-text strong { font-size: 1.05rem; }
   .giveaway .btn-sm { width: 100%; text-align: center; }
