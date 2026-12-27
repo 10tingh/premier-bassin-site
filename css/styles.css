@@ -155,12 +155,17 @@ ul, ol { margin: 0; padding: 0; }
 @keyframes gv-sheen { 0%, 55% { transform: translateX(-130%) skewX(-18deg); } 100% { transform: translateX(380%) skewX(-18deg); } }
 @keyframes gv-twinkle { 0%, 70%, 100% { opacity: 0; transform: scale(.3) rotate(0); } 80% { opacity: 1; transform: scale(1) rotate(45deg); } 90% { opacity: 0; transform: scale(.4) rotate(90deg); } }
 @keyframes gv-drop { from { transform: translateY(-100%); } to { transform: none; } }
+.gv-short { display: none; }
 @media (max-width: 640px) {
-  .gv-bar { flex-wrap: wrap; row-gap: 10px; padding-block: 12px; }
+  /* phones: row 1 icon + title, row 2 one-line body, row 3 full-width button */
+  .gv-bar { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 10px; padding-block: 12px; }
+  .gv-text { display: contents; }
   .gv-icon { width: 24px; height: 24px; }
-  .gv-text { flex-basis: calc(100% - 40px); }
   .gv-text strong { font-size: 1.05rem; }
-  .giveaway .btn-sm { width: 100%; text-align: center; }
+  .gv-sub { grid-column: 1 / -1; white-space: nowrap; font-size: clamp(.7rem, 3.5vw, .92rem); }
+  .gv-long { display: none; }
+  .gv-short { display: inline; }
+  .giveaway .btn-sm { grid-column: 1 / -1; width: 100%; text-align: center; margin-top: 6px; }
 }
 /* while the banner is up, nudge the headline block down so it clears it */
 .hero:has(.giveaway:not([hidden])) .hero-text { top: calc(40% + 36px); }
