@@ -2,6 +2,24 @@
   var cfg = window.SITE_CONFIG || {};
   var $ = function (s, r) { return (r || document).querySelector(s); };
 
+  /* Golden Ticket Giveaway banner: visible only between cfg.giveaway.start and .end (visitor's clock vs. fixed instants) */
+  (function () {
+    var box = $('#giveaway'), g = cfg.giveaway;
+    if (!box || !g) return;
+    var start = Date.parse(g.start), end = Date.parse(g.end);
+    if (isNaN(start) || isNaN(end)) return;
+    var preview = /[?&]giveaway=preview(&|$)/.test(location.search);
+    function update() {
+      var now = Date.now(), live = preview || (now >= start && now < end);
+      box.hidden = !live;
+      if (now >= end && !preview) { box.parentNode.removeChild(box); return; }
+      // re-check when the window opens or closes if the page stays open (timers max out near 24 days)
+      var next = now < start ? start : end;
+      if (!preview) setTimeout(update, Math.min(next - now + 1000, 2147483647));
+    }
+    update();
+  })();
+
   /* Mobile menu */
   var nav = $('#nav'), menuBtn = $('.menu-btn');
   function setMenu(open) { nav.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); }
